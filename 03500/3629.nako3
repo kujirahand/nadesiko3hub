@@ -1,0 +1,227 @@
+### [作品情報]
+### 掲載URL=https://n3s.nadesi.com/id.php?3629
+### タイトル=駅名を入力して東京メトロサイトの駅情報ページへ　改良ver
+### 作者=Aris(user_id=565)
+### ライセンス=MIT
+### 説明=【機能】入力枠にひらがなまたは漢字で駅名を入力すると、東京メトロのサイトの駅情報に飛べます。ひらがなが入っていればひらがなと認識、「ヶ」があれば「ケ」に変換、唯一漢字とひらがなが混在する駅は特別扱い　といった機能があります。【変更点】ブラウザ移動からJavaScriptのwindow.openに変更(別タブで開きます)
+### 対象バージョン=3.8.12
+### URL=https://n3s.nadesi.com/id.php?3623
+### 種類=wnako
+### タグ=
+### 更新日時=2026-11-30 11:35:31
+###
+
+#てれふたる　様の 駅名を入力して東京メトロサイトの駅情報ページへ　を改良。
+#元のプログラムに感謝を
+/* MIT License
+
+Copyright (c) 2026.11.26　てれふたる
+Copyright (c) 2026.11.30　Aris
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.*/
+
+DOM親要素に『<link rel="preconnect" href="href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rampart+One&display=swap" rel="stylesheet">
+<div id="表示">   てれふたる様のプログラム感謝を</div>』をHTML設定します。
+「#表示」に{「font-family」：「Rampart One」、文字サイズ： 「40px」、余白：「40px」}をDOMスタイル一括設定します。
+slst = [
+# 銀座線・丸ノ内線・日比谷線・東西線・千代田線・有楽町線・半蔵門線・南北線・副都心線（全180駅＋表記ゆれ対応）
+["渋谷","しぶや","shibuya"],
+["新宿","しんじゅく","shinjuku"],
+["中野","なかの","nakano"],
+["銀座","ぎんざ","ginza"],
+["京橋","きょうばし","kyobashi"],
+["新橋","しんばし","shimbashi"],
+["上野","うえの","ueno"],
+["神田","かんだ","kanda"],
+["浅草","あさくさ","asakusa"],
+["荻窪","おぎくぼ","ogikubo"],
+["東京","とうきょう","tokyo"],
+["池袋","いけぶくろ","ikebukuro"],
+["赤坂","あかさか","akasaka"],
+["広尾","ひろお","hiro-o"],
+["築地","つきじ","tsukiji"],
+["四ツ谷","よつや","yotsuya"],
+["入谷","いりや","iriya"],
+["落合","おちあい","ochiai"],
+["木場","きば","kiba"],
+["竹橋","たけばし","takebashi"],
+["葛西","かさい","kasai"],
+["浦安","うらやす","urayasu"],
+["行徳","ぎょうとく","gyotoku"],
+["妙典","みょうでん","myoden"],
+["湯島","ゆしま","yushima"],
+["根津","ねづ","nezu"],
+["麹町","こうじまち","kojimachi"],
+["町屋","まちや","machiya"],
+["綾瀬","あやせ","ayase"],
+["千川","せんかわ","senkawa"],
+["要町","かなめちょう","kanamecho"],
+["月島","つきしま","tsukishima"],
+["豊洲","とよす","toyosu"],
+["辰巳","たつみ","tatsumi"],
+["住吉","すみよし","sumiyoshi"],
+["押上","おしあげ","oshiage"],
+["目黒","めぐろ","meguro"],
+["駒込","こまごめ","komagome"],
+["王子","おうじ","oji"],
+["志茂","しも","shimo"],
+["御茶ノ水","おちゃのみず","ochanomizu"],
+["表参道","おもてさんどう","omote-sando"],
+["外苑前","がいえんまえ","gaiemmae"],
+["青山一丁目","あおやまいっちょうめ","aoyama-itchome"],
+["赤坂見附","あかさかみつけ","akasaka-mitsuke"],
+["溜池山王","ためいけさんのう","tameike-sanno"],
+["虎ノ門","とらのもん","toranomon"],
+["日本橋","にほんばし","nihombashi"],
+["三越前","みつこしまえ","mitsukoshimae"],
+["末広町","すえひろちょう","suehirocho"],
+["上野広小路","うえのひろこうじ","ueno-hirokoji"],
+["稲荷町","いなりちょう","inaricho"],
+["田原町","たわらまち","tawaramachi"],
+["南阿佐ケ谷","みなみあさがや","minami-asagaya"],
+["新高円寺","しんこうえんじ","shin-koenji"],
+["東高円寺","ひがしこうえんじ","higashi-koenji"],
+["新中野","しんなかの","shin-nakano"],
+["中野坂上","なかのさかうえ","nakano-sakaue"],
+["西新宿","にししんじゅく","nishi-shinjuku"],
+["新宿三丁目","しんじゅくさんちょうめ","shinjuku-sanchome"],
+["新宿御苑前","しんじゅくぎょえんまえ","shinjuku-gyoemmae"],
+["四谷三丁目","よつやさんちょうめ","yotsuya-sanchome"],
+["国会議事堂前","こっかいぎじどうまえ","kokkai-gijidomae"],
+["霞ケ関","かすみがせき","kasumigaseki"],
+["大手町","おおてまち","otemachi"],
+["淡路町","あわじちょう","awajicho"],
+["本郷三丁目","ほんごうさんちょうめ","hongo-sanchome"],
+["後楽園","こうらくえん","korakuen"],
+["茗荷谷","みょうがだに","myogadani"],
+["新大塚","しんおおつか","shin-otsuka"],
+["中野新橋","なかのしんばし","nakano-shimbashi"],
+["中野富士見町","なかのふじみちょう","nakano-fujimicho"],
+["方南町","ほうなんちょう","honancho"],
+["中目黒","なかめぐろ","naka-meguro"],
+["恵比寿","えびす","ebisu"],
+["六本木","ろっぽんぎ","roppongi"],
+["神谷町","かみやちょう","kamiyacho"],
+["虎ノ門ヒルズ","とらのもんひるず","toranomon-hills"],
+["日比谷","ひびや","hibiya"],
+["東銀座","ひがしぎんざ","higashi-ginza"],
+["八丁堀","はっちょうぼり","hatchobori"],
+["茅場町","かやばちょう","kayabacho"],
+["人形町","にんぎょうちょう","ningyocho"],
+["小伝馬町","こでんまちょう","kodemmacho"],
+["秋葉原","あきはばら","akihabara"],
+["仲御徒町","なかおかちまち","naka-okachimachi"],
+["三ノ輪","みのわ","minowa"],
+["南千住","みなみせんじゅ","minami-senju"],
+["北千住","きたせんじゅ","kita-senju"],
+["高田馬場","たかだのばば","takadanobaba"],
+["早稲田","わせだ","waseda"],
+["神楽坂","かぐらざか","kagurazaka"],
+["飯田橋","いいだばし","iidabashi"],
+["九段下","くだんした","kudanshita"],
+["門前仲町","もんぜんなかちょう","monzen-nakacho"],
+["東陽町","とうようちょう","toyocho"],
+["南砂町","みなみすなまち","minami-sunamachi"],
+["西葛西","にしかさい","nishi-kasai"],
+["南行徳","みなみぎょうとく","minami-gyotoku"],
+["原木中山","ばらきなかやま","baraki-nakayama"],
+["西船橋","にしふなばし","nishi-funabashi"],
+["代々木上原","よよぎうえはら","yoyogi-uehara"],
+["代々木公園","よよぎこうえん","yoyogi-koen"],
+["明治神宮前","めいじじんぐうまえ","meiji-jingumae"],
+["乃木坂","のぎざか","nogizaka"],
+["二重橋前","にじゅうばしまえ","nijubashimae"],
+["新御茶ノ水","しんおちゃのみず","shin-ochanomizu"],
+["千駄木","せんだぎ","sendagi"],
+["西日暮里","にしにっぽり","nishi-nippori"],
+["北綾瀬","きたあやせ","kita-ayase"],
+["和光市","わこうし","wakoshi"],
+["地下鉄成増","ちかてつなります","chikatetsu-narimasu"],
+["地下鉄赤塚","ちかてつあかつか","chikatetsu-akatsuka"],
+["平和台","へいわだい","heiwadai"],
+["氷川台","ひかわだい","hikawadai"],
+["小竹向原","こたけむかいはら","kotake-mukaihara"],
+["東池袋","ひがしいけぶくろ","higashi-ikebukuro"],
+["護国寺","ごこくじ","gokokuji"],
+["江戸川橋","えどがわばし","edogawabashi"],
+["市ケ谷","いちがや","ichigaya"],
+["永田町","ながたちょう","nagatacho"],
+["桜田門","さくらだもん","sakuradamon"],
+["有楽町","ゆうらくちょう","yurakucho"],
+["銀座一丁目","ぎんざいっちょうめ","ginza-itchome"],
+["新富町","しんとみちょう","shintomicho"],
+["新木場","しんきば","shin-kiba"],
+["半蔵門","はんぞうもん","hanzomon"],
+["神保町","じんぼうちょう","jimbocho"],
+["水天宮前","すいてんぐうまえ","suitengumae"],
+["清澄白河","きよすみしらかわ","kiyosumi-shirakawa"],
+["錦糸町","きんしちょう","kinshicho"],
+["白金台","しろかねだい","shirokanedai"],
+["白金高輪","しろかねたかなわ","shirokane-takanawa"],
+["麻布十番","あざぶじゅうばん","azabu-juban"],
+["六本木一丁目","ろっぽんぎいっちょうめ","roppongi-itchome"],
+["東大前","とうだいまえ","todaimae"],
+["本駒込","ほんこまごめ","hon-komagome"],
+["西ケ原","にしがはら","nishigahara"],
+["王子神谷","おうじかみや","oji-kamiya"],
+["赤羽岩淵","あかばねいわぶち","akabane-iwabuchi"],
+["西早稲田","にしわせだ","nishi-waseda"],
+["東新宿","ひがししんじゅく","higashi-shinjuku"],
+["北参道","きたさんどう","kita-sando"],
+["雑司ケ谷","ぞうしがや","zoshigaya"]
+]
+
+#入力画面
+「駅名(ひらがなまたは漢字)を入力してください」のラベル作成。
+改行作成。
+駅名0=「」のエディタ作成。
+改行作成。
+ボタン＝「マップを開く」のボタン作成。
+
+#入力内容の細かな調整。
+#ひらがなが入っていれば、ひらがな入力とみなす。
+#漢字駅名に平仮名が唯一含まれる「雑司が谷」駅は例外的に扱う。
+
+ボタンをクリックした時には
+駅名壱=駅名0のテキスト取得。
+駅名壱の「ヶ」を「ケ」に単置換して駅名壱に代入。
+もし駅名壱が「雑司が谷」ならば、
+駅名は「zoshigaya」。
+
+#ローマ字表記の抽出
+違えば、
+駅名参は駅名壱のカタカナ変換。
+  もし駅名参＝駅名壱ならば
+  駅名弐はslstの0から駅名壱を表ピックアップ。
+  違えば、
+  駅名弐はslstの1から駅名壱を表ピックアップ。
+  ここまで。
+駅名弐は駅名弐を「,」で区切る。
+駅名は駅名弐[2]。
+ここまで。
+
+#東京メトロのホームページへ
+リンク先＝空。
+リンク先＝「https://www.tokyometro.jp/station/」に駅名を追加。
+リンク先＝リンク先に「/index.html」を追加。
+
+「window.open('」＆リンク先＆「', '_blank');」をJS実行。
+
+ここまで。

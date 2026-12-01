@@ -1,0 +1,102 @@
+### [作品情報]
+### 掲載URL=https://n3s.nadesi.com/id.php?3635
+### タイトル=Tavia browser2.0
+### 作者=Aris(user_id=565)
+### ライセンス=BSD
+### 説明=Tavia browserアップデートバージョン【機能】セレクトボックスからチェックボックスに変更
+### 対象バージョン=3.8.12
+### URL=
+### 種類=wnako
+### タグ=
+### 更新日時=2026-12-01 16:35:34
+###
+
+DOM親要素に『<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playpen+Sans+Deva&display=swap" rel="stylesheet">
+<div id="表示">   Tavia browser2.0</div>』をHTML設定します。
+「#表示」に{「font-family」：「Playpen Sans Deva」、文字サイズ： 「55px」、余白：「45px」}をDOMスタイル一括設定します。
+改行作成。
+検索欄＝空のエディタ作成。
+それの「幅」に「500px」をDOMスタイル設定。
+それの「高さ」に「30px」をDOMスタイル設定。
+それの「placeholder」に「ここに検索したい言葉を入力...」をDOM属性設定。
+それの「文字サイズ」に「21px」をDOMスタイル設定。
+改行作成。
+改行作成。
+
+# すべての検索エンジンを改行なしでチェックボックス作成
+チェック_Y＝「Yahoo! JAPAN」のチェックボックス作成。
+チェック_B＝「Bing」のチェックボックス作成。
+チェック_D＝「DuckDuckGo」のチェックボックス作成。
+チェック_G＝「Google」のチェックボックス作成。
+改行作成。
+チェック_O0＝「Baidu」のチェックボックス作成。
+チェック_O1＝「Naver」のチェックボックス作成。
+チェック_O2＝「Yandex」のチェックボックス作成。
+チェック_O3＝「Sogou」のチェックボックス作成。
+チェック_O4＝「Ecosia」のチェックボックス作成。
+改行作成。
+改行作成。
+
+検索ボタン＝「検索」のボタン作成。
+それの「幅」に「100px」をDOMスタイル設定。
+
+# 2. 検索実行の関数
+●検索処理とは
+    キーワード＝検索欄のテキスト取得。
+    もし、キーワード≠「」ならば
+        E_Y＝「https://search.yahoo.co.jp/search?p=」
+        E_B＝「https://www.bing.com/search?q=」
+        E_D＝「https://duckduckgo.com/?q=」
+        E_G＝「https://www.google.com/search?q=」
+        O0＝「https://www.baidu.com/s?wd=」
+        O1＝「https://search.naver.com/search.naver?query=」
+        O2＝「https://yandex.com/search/?text=」
+        O3＝「https://www.sogou.com/web?query=」
+        O4＝「https://www.ecosia.org/search?q=」
+
+        候補＝[]
+        もし、チェック_Yの「checked」をDOM属性取得ならば
+            E_Yを候補に配列追加。
+        ここまで。
+        もし、チェック_Bの「checked」をDOM属性取得ならば
+            E_Bを候補に配列追加。
+        ここまで。
+        もし、チェック_Dの「checked」をDOM属性取得ならば
+            E_Dを候補に配列追加。
+        ここまで。
+        もし、チェック_Gの「checked」をDOM属性取得ならば
+            E_Gを候補に配列追加。
+        ここまで。
+        もし、チェック_O0の「checked」をDOM属性取得ならば
+            O0を候補に配列追加。
+        ここまで。
+        もし、チェック_O1の「checked」をDOM属性取得ならば
+            O1を候補に配列追加。
+        ここまで。
+        もし、チェック_O2の「checked」をDOM属性取得ならば
+            O2を候補に配列追加。
+        ここまで。
+        もし、チェック_O3の「checked」をDOM属性取得ならば
+            O3を候補に配列追加。
+        ここまで。
+        もし、チェック_O4の「checked」をDOM属性取得ならば
+            O4を候補に配列追加。
+        ここまで。
+
+        もし、(候補の要素数)＞0ならば
+            番目＝((候補の要素数)の乱数)。
+            T＝候補[番目]。
+        違えば
+            全候補＝[E_Y,E_B,E_D,E_G,O0,O1,O2,O3,O4]
+            番目＝((全候補の要素数)の乱数)。
+            T＝全候補[番目]。
+        ここまで。
+
+        URL＝T ＆ (キーワードをURLエンコード)
+        「window.open('」＆URL＆「', '_blank');」をJS実行。
+    ここまで
+ここまで
+
+# 3. ボタンと関数をひも付ける
+検索ボタンの「onclick」に「検索処理」をDOMイベント設定。

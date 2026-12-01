@@ -1,0 +1,53 @@
+### [作品情報]
+### 掲載URL=https://n3s.nadesi.com/id.php?3634
+### タイトル=iframe browser
+### 作者=Aris(user_id=565)
+### ライセンス=MIT
+### 説明=入力した文字を検索します
+### 対象バージョン=3.1.19
+### URL=
+### 種類=wnako
+### タグ=
+### 更新日時=2026-12-01 15:31:42
+###
+
+DOM親要素に『<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playpen+Sans+Deva&display=swap" rel="stylesheet">
+<div id="表示">   Tavia browser</div>』をHTML設定します。
+「#表示」に{「font-family」：「Playpen Sans Deva」、文字サイズ： 「55px」、余白：「45px」}をDOMスタイル一括設定します。
+改行作成。
+検索欄＝空のエディタ作成。
+それの「幅」に「500px」をDOMスタイル設定。
+それの「高さ」に「30px」をDOMスタイル設定。
+それの「placeholder」に「ここに検索したい言葉を入力...」をDOM属性設定。
+それの「文字サイズ」に「21px」をDOMスタイル設定。
+改行作成。改行作成。
+
+
+# セレクトボックス（プルダウン）を作成
+["Bing","Sogou","Oscobo"]のセレクトボックス作成し、ブラウザ選択に代入。
+それの「幅」に「250px」をDOMスタイル設定。
+検索ボタン＝「検索」のボタン作成。
+それの「幅」に「100px」をDOMスタイル設定。
+
+# 2. 検索実行の関数
+●検索処理とは
+    キーワード＝検索欄のテキスト取得。
+    もし、キーワード≠「」ならば
+        選択名＝ブラウザ選択のテキスト取得。
+        
+        検索URL＝「https://www.bing.com/search?q=」
+        もし、選択名＝「Sogou」ならば
+            検索URL＝「https://www.sogou.com/web?query=」
+        ここまで。
+        もし、選択名＝「Oscobo」ならば
+            検索URL＝「https://www.oscobo.com/find.php?q=」
+        ここまで。
+        
+        URL＝検索URL ＆ (キーワードをURLエンコード)
+        URLへブラウザ移動。
+    ここまで
+ここまで
+
+# 3. ボタンと関数をひも付ける
+検索ボタンの「onclick」に「検索処理」をDOMイベント設定。
